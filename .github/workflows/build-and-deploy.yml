@@ -123,12 +123,16 @@ jobs:
           path: RamadanRace.apk
           retention-days: 30
 
+      - name: Read app version
+        id: ver
+        run: echo "tag=v$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
       - name: Publish Public GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.2.1
-          name: "سباق رمضان v2.2.1"
-          body: "تحديث شامل: حسابات مستقلة بكلمات مرور مشفرة PBKDF2-SHA256، مجموعات متعددة بدون فقدان التقدم، دليل استخدام تفاعلي، ونظام تحديث تلقائي."
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: "سباق رمضان ${{ steps.ver.outputs.tag }}"
+          body: "إصلاح مشكلة مسح اسم المستخدم عند كتابة كلمة المرور على الأندرويد والمتصفح وتحسين لوحة المفاتيح العربية."
           make_latest: "true"
           files: RamadanRace.apk
         env:
