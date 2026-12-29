@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -122,3 +122,14 @@ jobs:
           name: RamadanRace-APK
           path: RamadanRace.apk
           retention-days: 30
+
+      - name: Publish Public GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.2.1
+          name: "سباق رمضان v2.2.1"
+          body: "تحديث شامل: حسابات مستقلة بكلمات مرور مشفرة PBKDF2-SHA256، مجموعات متعددة بدون فقدان التقدم، دليل استخدام تفاعلي، ونظام تحديث تلقائي."
+          make_latest: "true"
+          files: RamadanRace.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
